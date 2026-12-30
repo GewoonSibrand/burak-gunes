@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/burak-gunes/icon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="theme-color"
+      content="#45bfe3"
+      data-scheme="light"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#150a33"
+      data-scheme="dark"
+      media="(prefers-color-scheme: dark)"
+    />
+    <meta name="description" content="Tools made by Burak." />
+    <script>
+      {
+        const isHomePage = location.pathname === '/burak-gunes/';
+        const isReplay = new URLSearchParams(location.search).has('intro');
+        const prefersReducedMotion = matchMedia(
+          '(prefers-reduced-motion: reduce)'
+        ).matches;
+        let isNewVisit = false;
+
+        try {
+          const chosenScheme = localStorage.getItem('color-scheme');
+
+          if (chosenScheme) {
+            document.documentElement.style.colorScheme = chosenScheme;
+            document.querySelectorAll('[data-scheme]').forEach((meta) => {
+              meta.media =
+                meta.dataset.scheme === chosenScheme ? 'all' : 'not all';
+            });
+          }
+
+          isNewVisit = !sessionStorage.getItem('intro-seen');
+          sessionStorage.setItem('intro-seen', 'yes');
+        } catch {}
+
+        if (isHomePage && !prefersReducedMotion && (isNewVisit || isReplay)) {
+          document.documentElement.dataset.intro = '';
+        }
+      }
+    </script>
+    <title>Burak Güneş</title>
+    <script type="module" crossorigin src="/burak-gunes/assets/index-DOLAA6y8.js"></script>
+    <link rel="stylesheet" crossorigin href="/burak-gunes/assets/index-DYCdQkjE.css">
+  </head>
+  <body>
+    <div id="app"></div>
+  </body>
+</html>
