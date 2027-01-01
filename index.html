@@ -26,6 +26,20 @@
           '(prefers-reduced-motion: reduce)'
         ).matches;
 
+        const siteLanguages = ['en', 'tr'];
+        const visitorLanguages = navigator.languages.map((language) =>
+          language.slice(0, 2)
+        );
+
+        try {
+          visitorLanguages.unshift(localStorage.getItem('language'));
+        } catch {}
+
+        document.documentElement.lang =
+          visitorLanguages.find((language) =>
+            siteLanguages.includes(language)
+          ) ?? 'en';
+
         try {
           const chosenScheme = localStorage.getItem('color-scheme');
 
@@ -44,8 +58,8 @@
       }
     </script>
     <title>Burak Güneş</title>
-    <script type="module" crossorigin src="/burak-gunes/assets/index-DEeHv8FV.js"></script>
-    <link rel="stylesheet" crossorigin href="/burak-gunes/assets/index-B_IzfW1n.css">
+    <script type="module" crossorigin src="/burak-gunes/assets/index-Cqn_dfVS.js"></script>
+    <link rel="stylesheet" crossorigin href="/burak-gunes/assets/index-dzJjTFS0.css">
   </head>
   <body>
     <div id="app"></div>
