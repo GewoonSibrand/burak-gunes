@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="tr">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/burak-gunes/icon.svg" />
@@ -16,7 +16,7 @@
       data-scheme="dark"
       media="(prefers-color-scheme: dark)"
     />
-    <meta name="description" content="Tools made by Burak." />
+    <meta name="description" content="Burak'ın yaptığı araçlar." />
     <script>
       {
         const isHomePage = location.pathname === '/burak-gunes/';
@@ -26,19 +26,11 @@
           '(prefers-reduced-motion: reduce)'
         ).matches;
 
-        const siteLanguages = ['en', 'tr'];
-        const visitorLanguages = navigator.languages.map((language) =>
-          language.slice(0, 2)
-        );
-
         try {
-          visitorLanguages.unshift(localStorage.getItem('language'));
+          if (localStorage.getItem('language') === 'en') {
+            document.documentElement.lang = 'en';
+          }
         } catch {}
-
-        document.documentElement.lang =
-          visitorLanguages.find((language) =>
-            siteLanguages.includes(language)
-          ) ?? 'en';
 
         try {
           const chosenScheme = localStorage.getItem('color-scheme');
@@ -58,7 +50,7 @@
       }
     </script>
     <title>Burak Güneş</title>
-    <script type="module" crossorigin src="/burak-gunes/assets/index-Cqn_dfVS.js"></script>
+    <script type="module" crossorigin src="/burak-gunes/assets/index-Dfogl0kI.js"></script>
     <link rel="stylesheet" crossorigin href="/burak-gunes/assets/index-dzJjTFS0.css">
   </head>
   <body>
